@@ -23,7 +23,8 @@ function getItems_() {
   v.shift();
   return v.filter(r => r[0] && String(r[7]).toUpperCase() !== 'N').map(r => ({
     code: String(r[0]), name: String(r[1]), cat: String(r[2]), unit: String(r[3]),
-    points: Number(r[4]) || 0, hn: String(r[5]).toUpperCase() === 'Y', row: r[6]
+    points: Number(r[4]) || 0, hn: String(r[5]).toUpperCase() === 'Y', row: r[6],
+    icd: r[8] != null ? String(r[8]) : '', sub: r[9] != null ? String(r[9]) : ''
   }));
 }
 
