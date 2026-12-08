@@ -14,6 +14,7 @@
   --brand:#0f5c4d; --brand-2:#e5f1ee;
   --svc:#0f5c4d; --svc-bg:#e5f1ee;
   --aca:#8a4b0f; --aca-bg:#fbefe1;
+  --opd:#7a2f5e; --opd-bg:#f6e6f0;
   --adm:#30457f; --adm-bg:#e8ecf8;
   --danger:#b3261e;
   --r:16px;
@@ -52,6 +53,11 @@ h2{font-size:14px;font-weight:600;color:var(--muted);margin:18px 2px 8px;display
 .tile .badge.show{display:flex}
 .tile.svc{--k:var(--svc);--kb:var(--svc-bg);border-left:4px solid var(--svc)}
 .tile.aca{--k:var(--aca);--kb:var(--aca-bg);border-left:4px solid var(--aca)}
+.tile.opd{--k:var(--opd);--kb:var(--opd-bg);border-left:4px solid var(--opd);min-height:78px}
+.tile .icd{font-size:12px;color:var(--muted);font-weight:500}
+.sub{font-size:13px;font-weight:600;color:var(--opd);margin:12px 2px 6px}
+.fold{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--muted);margin:18px 0 8px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fold .cnt{color:var(--opd)}
 .tile.adm{--k:var(--adm);--kb:var(--adm-bg);border-left:4px solid var(--adm)}
 
 /* list */
@@ -167,10 +173,36 @@ const FALLBACK_ITEMS = [
   {code:'M2',name:'ผู้เข้าร่วมการประชุม (ระดับสูง, กลาง)',cat:'บริหาร',unit:'ชม.',points:15.6,hn:false},
   {code:'M3',name:'ประธานการประชุม (ระดับต้น)',cat:'บริหาร',unit:'ชม.',points:62.4,hn:false},
   {code:'M4',name:'ผู้เข้าร่วมการประชุม (ระดับต้น)',cat:'บริหาร',unit:'ชม.',points:15.6,hn:false},
+  {code:"O01",name:"I&D abscess (86.04)",cat:'หัตถการ OPD',unit:'ครั้ง',points:90,hn:true,icd:"86.04",sub:"Skin & soft tissue"},
+  {code:"O02",name:"Excision of lesion — lipoma, sebaceous cyst, nevus (86.3)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"86.3",sub:"Skin & soft tissue"},
+  {code:"O03",name:"Radical excision of skin lesion (86.4)",cat:'หัตถการ OPD',unit:'ครั้ง',points:300,hn:true,icd:"86.4",sub:"Skin & soft tissue"},
+  {code:"O04",name:"Excisional debridement (86.22)",cat:'หัตถการ OPD',unit:'ครั้ง',points:200,hn:true,icd:"86.22",sub:"Skin & soft tissue"},
+  {code:"O05",name:"Non-excisional debridement (86.28)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"86.28",sub:"Skin & soft tissue"},
+  {code:"O06",name:"Suture of laceration (86.59)",cat:'หัตถการ OPD',unit:'ครั้ง',points:170,hn:true,icd:"86.59",sub:"Skin & soft tissue"},
+  {code:"O07",name:"Removal of FB with incision (86.05)",cat:'หัตถการ OPD',unit:'ครั้ง',points:90,hn:true,icd:"86.05",sub:"Skin & soft tissue"},
+  {code:"O08",name:"Removal of FB without incision (98.2x)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"98.2x",sub:"Skin & soft tissue"},
+  {code:"O09",name:"Skin biopsy (86.11)",cat:'หัตถการ OPD',unit:'ครั้ง',points:40,hn:true,icd:"86.11",sub:"Skin & soft tissue"},
+  {code:"O10",name:"Nail extraction / wedge resection (86.23)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"86.23",sub:"Nail"},
+  {code:"O11",name:"Nail bed excision / ablation (86.27)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"86.27",sub:"Nail"},
+  {code:"O12",name:"FNA / core needle biopsy of breast (85.11)",cat:'หัตถการ OPD',unit:'ครั้ง',points:50,hn:true,icd:"85.11",sub:"Breast"},
+  {code:"O13",name:"Aspiration of breast cyst (85.91)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"85.91",sub:"Breast"},
+  {code:"O14",name:"Excision of breast lump — fibroadenoma (85.21)",cat:'หัตถการ OPD',unit:'ครั้ง',points:150,hn:true,icd:"85.21",sub:"Breast"},
+  {code:"O15",name:"LN biopsy (40.11)",cat:'หัตถการ OPD',unit:'ครั้ง',points:50,hn:true,icd:"40.11",sub:"Lymph node"},
+  {code:"O16",name:"Excision cervical LN (40.21)",cat:'หัตถการ OPD',unit:'ครั้ง',points:50,hn:true,icd:"40.21",sub:"Lymph node"},
+  {code:"O17",name:"Excision axillary LN (40.23)",cat:'หัตถการ OPD',unit:'ครั้ง',points:50,hn:true,icd:"40.23",sub:"Lymph node"},
+  {code:"O18",name:"Rubber band ligation of hemorrhoid (49.45)",cat:'หัตถการ OPD',unit:'ครั้ง',points:150,hn:true,icd:"49.45",sub:"Anorectal"},
+  {code:"O19",name:"Thrombosed external hemorrhoid evacuation (49.47)",cat:'หัตถการ OPD',unit:'ครั้ง',points:60,hn:true,icd:"49.47",sub:"Anorectal"},
+  {code:"O20",name:"Anoscopy (49.21)",cat:'หัตถการ OPD',unit:'ครั้ง',points:10,hn:true,icd:"49.21",sub:"Anorectal"},
+  {code:"O21",name:"Proctoscopy (48.23)",cat:'หัตถการ OPD',unit:'ครั้ง',points:15,hn:true,icd:"48.23",sub:"Anorectal"},
+  {code:"O22",name:"Tracheostomy tube change (97.23)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"97.23",sub:"Lines, tubes & devices"},
+  {code:"O23",name:"PEG tube change (97.02)",cat:'หัตถการ OPD',unit:'ครั้ง',points:30,hn:true,icd:"97.02",sub:"Lines, tubes & devices"},
+  {code:"O24",name:"Removal of sutures (97.89)",cat:'หัตถการ OPD',unit:'ครั้ง',points:10,hn:true,icd:"97.89",sub:"Lines, tubes & devices"},
+  {code:"O25",name:"Removal of drain (97.37)",cat:'หัตถการ OPD',unit:'ครั้ง',points:10,hn:true,icd:"97.37",sub:"Lines, tubes & devices"},
 ];
 const FALLBACK_SURGEONS = ['นพ.จิระ เนินคีรี','พญ.ณัฐพร มณีไพโรจน์','นพ.ศวิษฐ์ ทนงกิจ','นพ.พรหมพร รัตนชินกร','นพ.วิชญะ วงษ์พิทักษ์','นพ.พงษ์พิริยะ ฟูประเสริฐ','พญ.พิชชา ลิขิตผลจรูญ','นพ.ธีรินทร์ โชติเรืองประเสริฐ','นพ.ก้องเกียรติ จุฬพุฒิพงษ์'];
 const CATS = [
   {key:'บริการ',cls:'svc',title:'งานบริการ (ครั้ง)'},
+  {key:'หัตถการ OPD',cls:'opd',title:'หัตถการ OPD (ครั้ง)',fold:true},
   {key:'วิชาการ',cls:'aca',title:'งานวิชาการ (ชั่วโมง)'},
   {key:'บริหาร',cls:'adm',title:'งานบริหาร — ประชุม (ชั่วโมง)'},
 ];
@@ -202,6 +234,7 @@ function fmt(n){return (Math.round(n*10)/10).toLocaleString('th-TH',{maximumFrac
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function subOf(it){return it.sub || (FALLBACK_ITEMS.find(f=>f.code===it.code)||{}).sub || ''}
 function catOf(it){return CATS.find(c=>c.key===it.cat)||CATS[0]}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1900)}
 
@@ -289,14 +322,22 @@ function render(){
 
   // tiles with month badges
   const cnt = {}; list.forEach(e=>{cnt[e.code]=(cnt[e.code]||0)+(+e.qty||0)});
-  $('#sections').innerHTML = CATS.map(c=>{
-    const its = items.filter(i=>i.cat===c.key); if(!its.length) return '';
-    return `<h2><span>${c.title}</span></h2><div class="grid">`+its.map(i=>`
+  const tile = (i,c)=>`
       <button class="tile ${c.cls}" data-code="${esc(i.code)}">
         <span class="badge ${cnt[i.code]?'show':''}">${cnt[i.code]?fmt(cnt[i.code]):''}</span>
         <span class="n">${esc(i.name)}</span>
         <span class="p"><b>${fmt(i.points)}</b> คะแนน/${esc(i.unit)}</span>
-      </button>`).join('')+'</div>';
+      </button>`;
+  $('#sections').innerHTML = CATS.map(c=>{
+    const its = items.filter(i=>i.cat===c.key); if(!its.length) return '';
+    if(!c.fold) return `<h2><span>${c.title}</span></h2><div class="grid">`+its.map(i=>tile(i,c)).join('')+'</div>';
+    const open = LS.get('fold.'+c.cls,false);
+    const n = its.reduce((s,i)=>s+(cnt[i.code]||0),0);
+    let html = `<button class="fold" data-fold="${c.cls}"><span>${open?'▾':'▸'} ${c.title}</span><span class="cnt">${n?'เดือนนี้ '+fmt(n)+' ครั้ง':its.length+' รายการ'}</span></button>`;
+    if(!open) return html;
+    const groups = [];
+    its.forEach(i=>{const s=subOf(i);let g=groups.find(x=>x.s===s);if(!g)groups.push(g={s,its:[]});g.its.push(i)});
+    return html + groups.map(g=>(g.s?`<div class="sub">${esc(g.s)}</div>`:'')+'<div class="grid">'+g.its.map(i=>tile(i,c)).join('')+'</div>').join('');
   }).join('');
 
   // summary by category
@@ -343,7 +384,7 @@ function openItem(code){
     <div class="stepper"><button id="qm" aria-label="ลด">−</button><div class="v"><b id="qv"></b><small>${esc(it.unit)}</small></div><button id="qp" aria-label="เพิ่ม">+</button></div>
     ${hours?`<div class="quick">${[0.5,1,1.5,2,3].map(h=>`<button class="chip" data-h="${h}">${h} ชม.</button>`).join('')}</div>`:''}
     ${it.hn?`<div class="field"><label>HN (ไม่บังคับ)</label><input id="fHn" inputmode="numeric" autocomplete="off" placeholder="เช่น 715112"></div>`:''}
-    <div class="field"><label>หมายเหตุ (ไม่บังคับ)</label><input id="fNote" autocomplete="off" placeholder="${it.hn?'เช่น แผนก/รพ.ที่ปรึกษา':'เช่น ชื่อการประชุม'}"></div>
+    <div class="field"><label>หมายเหตุ (ไม่บังคับ)</label><input id="fNote" autocomplete="off" placeholder="${it.cat==='หัตถการ OPD'?'เช่น ตำแหน่ง / ขนาด':it.hn?'เช่น แผนก/รพ.ที่ปรึกษา':'เช่น ชื่อการประชุม'}"></div>
     <div class="calc">รวม <b id="qc"></b> คะแนน</div>
     <button class="primary" id="fSave">บันทึก</button>
     <button class="ghost" id="fCancel">ยกเลิก</button>`);
@@ -363,7 +404,9 @@ function openItem(code){
 
 /* ===== events ===== */
 $('#whoBtn').onclick = pickName;
-$('#sections').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t) openItem(t.dataset.code)});
+$('#sections').addEventListener('click',e=>{
+  const f=e.target.closest('.fold'); if(f){const k='fold.'+f.dataset.fold;LS.set(k,!LS.get(k,false));return render()}
+  const t=e.target.closest('.tile');if(t) openItem(t.dataset.code)});
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.del');if(b) del(b.dataset.id)});
 document.querySelectorAll('.datebar .chip').forEach(ch=>ch.onclick=()=>{selDate=addDays(today(),+ch.dataset.d);switchMonth(selDate.slice(0,7))});
 $('#dateInput').onchange=e=>{if(e.target.value){selDate=e.target.value;switchMonth(selDate.slice(0,7))}};
